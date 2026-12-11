@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pallav Pradhan | Under Maintenance</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #07090f;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      overflow: hidden;
+    }
+    .bg-gradient {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(26,209,180,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 80% 100%, rgba(243,186,47,0.06) 0%, transparent 60%),
+        #07090f;
+    }
+    .content {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 40px 24px;
+      max-width: 640px;
+    }
+    .logo-p {
+      font-size: 72px; font-weight: 700;
+      color: #f3ba2f; line-height: 1;
+      font-family: 'Georgia', serif;
+      margin-bottom: 16px;
+      animation: fadeInDown 1s ease;
+    }
+    .logo-name {
+      font-size: 18px; font-weight: 600;
+      color: #f5f0e8; letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      font-family: 'Georgia', serif;
+      animation: fadeInDown 1s ease 0.15s both;
+    }
+    .logo-tagline {
+      font-size: 11px; font-weight: 400;
+      color: #f3ba2f; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 60px;
+      animation: fadeInDown 1s ease 0.3s both;
+    }
+    .divider {
+      width: 60px; height: 2px; margin: 0 auto 48px;
+      background: linear-gradient(90deg, #1ad1b4, #f3ba2f);
+      animation: fadeIn 1s ease 0.5s both;
+    }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 24px;
+      background: rgba(26,209,180,0.08);
+      border: 1px solid rgba(26,209,180,0.25);
+      border-radius: 100px;
+      margin-bottom: 32px;
+      animation: fadeIn 1s ease 0.6s both;
+    }
+    .pulse {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #1ad1b4;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .status-text {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: #1ad1b4; letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: 'Georgia', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; color: #f5f0e8;
+      line-height: 1.2; margin-bottom: 20px;
+      animation: fadeIn 1s ease 0.7s both;
+    }
+    h1 span { color: #f3ba2f; }
+    p {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px; color: #6b7280;
+      line-height: 1.8; margin-bottom: 40px;
+      animation: fadeIn 1s ease 0.85s both;
+    }
+    .contact-row {
+      display: flex; align-items: center;
+      justify-content: center; gap: 24px;
+      flex-wrap: wrap;
+      animation: fadeIn 1s ease 1s both;
+    }
+    .contact-link {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px; color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .contact-link:hover { color: #f3ba2f; }
+    .contact-link svg { width: 16px; height: 16px; opacity: 0.6; }
+    .footer-note {
+      margin-top: 80px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 11px; color: #374151;
+      letter-spacing: 0.05em;
+      animation: fadeIn 1s ease 1.15s both;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    @media (max-width: 480px) {
+      .logo-p { font-size: 56px; }
+      .contact-row { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="content">
+    <div class="logo-p">P</div>
+    <div class="logo-name">PALLAV PRADHAN, FMVA, ACCA</div>
+    <div class="logo-tagline">AI &amp; Credit Underwriting</div>
+
+    <div class="divider"></div>
+
+    <div class="status-badge">
+      <div class="pulse"></div>
+      <span class="status-text">Under Maintenance</span>
+    </div>
+
+    <h1>We'll be back <span>shortly.</span></h1>
+    <p>We're upgrading the experience. In the meantime, feel free to reach out directly for any inquiries or collaboration.</p>
+
+    <div class="contact-row">
+      <a href="mailto:pallavpradhan@pallav.site" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        pallavpradhan@pallav.site
+      </a>
+      <a href="tel:+919937232169" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91 99372 32169
+      </a>
+      <a href="https://linkedin.com/in/pallavpradhan" target="_blank" rel="noopener" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <div class="footer-note">&copy; 2025 Pallav Pradhan. All rights reserved.</div>
+  </div>
+</body>
+</html>

@@ -22,7 +22,15 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  # Consolidate to the single canonical host (https://pallav.site/).
+
+  # ------------------------------------------------------------------
+  # Maintenance mode — redirect all traffic to maintenance.html
+  # Comment out the two lines below to bring the site back online.
+  # ------------------------------------------------------------------
+  RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+  RewriteRule ^ https://pallav.site/maintenance.html [R=302,L]
+
+  # Force all www traffic to the apex domain (pallav.site).
   # Catches www.* and http:// variants in one hop; apex-over-https passes through.
   RewriteCond %{HTTP_HOST} ^www\.pallav\.site$ [NC,OR]
   RewriteCond %{HTTPS} off
