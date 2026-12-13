@@ -25,10 +25,10 @@
 
   # ------------------------------------------------------------------
   # Maintenance mode — redirect all traffic to maintenance.html
-  # Comment out the two lines below to bring the site back online.
+  # Uncomment the two lines below to enable maintenance mode.
   # ------------------------------------------------------------------
-  RewriteCond %{REQUEST_URI} !^/maintenance\.html$
-  RewriteRule ^ https://pallav.site/maintenance.html [R=302,L]
+  # RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+  # RewriteRule ^ https://pallav.site/maintenance.html [R=302,L]
 
   # Force all www traffic to the apex domain (pallav.site).
   # Catches www.* and http:// variants in one hop; apex-over-https passes through.
