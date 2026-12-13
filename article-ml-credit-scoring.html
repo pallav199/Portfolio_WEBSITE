@@ -75,46 +75,80 @@
         </div>
       </article>
 
-      <div class="article-body">
+      <div class=”article-body”>
         <p>
           The most common failure in retail credit isn't a model that's too clever — it's a model built
-          on data that doesn't exist for the people who need it most. A “thin-file” borrower, a fresh
+          on data that doesn't exist for the people who need it most. A thin-file borrower, a fresh
           fintech customer, a self-employed applicant with no clean credit line: the bureau returns
           almost nothing, so the legacy scorecard returns a coin flip. And the bank, told there's no
           signal, usually says no.
         </p>
         <p>
-          That's exactly the gap machine learning is good at closing. The insight is that the bureau is
-          one <em>source</em> of information, not the information itself. A borrower's real story is spread
-          across their bank cash flows, how they actually repay (on time, barely, always short), their
-          utilisation of credit, their behaviour across the fintech apps they already use, and — crucially —
-          whether those obligations add up to something the application never disclosed.
+          That's exactly the gap machine learning can help close. The insight is that the bureau is
+          one source of information, not the information itself. A borrower's real financial behaviour
+          is spread across their bank cash flows, how they actually repay, their credit utilisation,
+          their behaviour across the fintech apps they already use, and whether their disclosed
+          obligations match what the data shows.
         </p>
 
-        <div class="article-quote">
-          “The bureau is one source of information, not the information. A model's job is to bring the
-          other sources to the table and let them argue with the score.”
-        </div>
-
-        <h2>What I mean by “surviving” the gap</h2>
+        <h2>What surviving the bureau gap means</h2>
         <p>
-          A good underwriting model shouldn't <em>ignore</em> a missing bureau report — it should
-          <em>re-weight</em> what it does know. If the bureau is empty, the model leans harder on
-          verified repayment behaviour and cash-flow stability, and it knows its own confidence is lower,
-          so it asks for less, not more, on that single decision. The discipline that separates this from
-          “data science” cosplay is that the model carries a calibrated uncertainty: it knows the
-          difference between “this person is risky” and “I can't tell, so I'm hedging.”
+          A good underwriting model shouldn't ignore a missing bureau report — it should
+          re-weight what it does know. If the bureau is empty, the model leans harder on
+          verified repayment behaviour and cash-flow stability. It carries a calibrated uncertainty:
+          it knows the difference between “this person is risky” and “I can't tell, so I'm hedging.”
         </p>
         <p>
-          Get that calibration right and you unlock the entire thin-file segment without taking the risk
-          on blind faith — which is the whole point. The model doesn't pretend to know more than it does.
-          It just stops pretending the bureau was the only place to look.
+          That calibration is what separates a working model from a dangerous one. Get it right
+          and you unlock the thin-file segment without taking on hidden risk. Get it wrong and
+          you've just automated bad decisions at scale.
+        </p>
+
+        <h2>SHAP and LIME in practice</h2>
+        <p>
+          Explainable AI tools like SHAP and LIME don't make a model compliant — they make it
+          understandable. For a credit officer reviewing a decision, knowing that the top factors
+          were “three months of declining balance” and “no previous loan history” is more useful
+          than a score of 672 with no explanation.
+        </p>
+        <p>
+          In practice, I've found that SHAP value plots work well for individual explanations while
+          LIME gives you a local approximation that's easier to explain to someone without a
+          data science background. The key is building them into the workflow, not bolting them
+          on as a reporting layer after the model has already decided.
+        </p>
+
+        <h2>What I built</h2>
+        <p>
+          My MSc coursework included a credit scoring project that used alternative data sources —
+          transaction patterns, utility payments, rental history — to build a scorecard for applicants
+          with fewer than three credit bureau tradelines. The model used gradient boosting on
+          engineered features and achieved reasonable separation on the test set.
+        </p>
+        <p>
+          More importantly, I added SHAP explanations to every decision output. That way, if a
+          credit officer ever needs to justify a decision to a customer or an auditor, they have
+          something concrete to show.
+        </p>
+
+        <h2>Where this is heading</h2>
+        <p>
+          The RBI's FREE-AI framework is a step in the right direction. It acknowledges that AI
+          in lending needs guardrails — not to slow innovation down, but to make sure the
+          innovation is safe enough to use at scale. The banks that figure this out first will
+          have a real advantage in thin-file segments.
+        </p>
+        <p>
+          For now, the work I'm doing focuses on building practical tools that a credit team can
+          actually use. That means interpretable models, clean feature engineering, and
+          documentation that a non-technical reviewer can follow. Fancy architectures that no
+          one can explain have no place in production lending.
         </p>
       </div>
 
-      <nav class="article-nav">
-        <a class="an-home" href="/insights/circular-transactions"><span class="an-label">← Previous</span><span class="an-title">Reading a ₹1.5 crore loan the way a model does</span></a>
-        <a class="an-next" href="/insights/detecting-credit-stacking"><span class="an-label">Next →</span><span class="an-title">Detecting credit-stacking before it blows up</span></a>
+      <nav class=”article-nav”>
+        <a class=”an-home” href=”/insights/circular-transactions”><span class=”an-label”>← Previous</span><span class=”an-title”>Reading a ₹1.5 crore loan the way a model does</span></a>
+        <a class=”an-next” href=”/insights/detecting-credit-stacking”><span class=”an-label”>Next →</span><span class=”an-title”>Detecting credit-stacking before it blows up</span></a>
       </nav>
     </div>
   </main>

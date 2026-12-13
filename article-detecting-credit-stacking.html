@@ -75,7 +75,7 @@
         </div>
       </article>
 
-      <div class="article-body">
+      <div class=”article-body”>
         <p>
           The fastest-growing liability in retail credit is the one a borrower never lists on the
           application. It isn't a single big debt — it's <em>credit-stacking</em>: five small BNPL
@@ -88,30 +88,75 @@
           This is a data problem first and a judgement problem second, which is exactly why it's where a
           model earns its keep. The tell-tale signals are scattered and unglamorous: a spike in micro-lender
           enquiries in the bureau pull, repayment behaviour that's slipping across apps at the same time,
-          utilisation ratios that don't match the income, and — the one I rely on most — transaction
-          patterns that loop back on themselves. A model trained to read that combination can flag the
-          stack early, while a human scanning the same file under deadline will usually only see the
-          application the borrower chose to show.
+          utilisation ratios that don't match the stated income, and transaction patterns that loop back
+          on themselves. A model trained to read that combination can flag the stack early. A human
+          scanning the same file under deadline will usually only see the application the borrower
+          chose to show.
         </p>
 
-        <div class="article-quote">
+        <div class=”article-quote”>
           “The risk isn't in any one small debt. It's in the sum of the small debts nobody told you about.”
         </div>
 
+        <h2>What the bureau doesn't see</h2>
+        <p>
+          The traditional bureau report has a structural blind spot: it captures what lenders
+          report, and most fintech lenders report selectively or not at all. A borrower with
+          active BNPL accounts might show a clean bureau and a bank account that tells a
+          different story — regular debit card payments to five different “buy now, pay later”
+          merchants, just below the reporting threshold, spaced across the month.
+        </p>
+        <p>
+          Transaction-level analysis catches what the bureau misses. The key signals are:
+          volume of micro-lender debits, frequency of repayment to digital lenders, and whether
+          the net cash flow after all those repayments is enough to service a new loan. These
+          aren't sophisticated features — they're simple sums and counts — but together they
+          tell a story the bureau simply doesn't have.
+        </p>
+
+        <h2>Building a stacking detection pattern</h2>
+        <p>
+          In my credit operations work, I look for a specific pattern: the same borrower
+          showing repayment obligations to multiple digital lenders within a rolling 90-day
+          window. The rule isn't hard — total micro-debt service above 15% of stated monthly
+          income triggers a manual review. What's harder is getting the data in a format that
+          makes this check automatic.
+        </p>
+        <p>
+          Bank statement OCR and transaction categorisation are the enablers here. If you can
+          tag merchant categories reliably, you can build a running count of digital-lender
+          obligations without asking the borrower to disclose them. The borrower doesn't
+          need to cooperate for the model to do its job.
+        </p>
+
         <h2>What we do about the flag</h2>
         <p>
-          Detection is only half the job. A useful system tells the underwriter <em>what</em> to look at
-          and <em>why</em> it's worried — “elevated BNPL utilisation across three lenders, last 60 days” —
-          rather than just a red dot. That's what makes it a tool instead of a black box: the analyst keeps
-          the decision, and the model just makes the invisible obligation visible. That's the whole point,
-          and it's the difference between catching the stack early and learning about it in the default
-          reports a year later.
+          Detection is only half the job. A useful system tells the underwriter what to look at
+          and why it's worried — “elevated BNPL utilisation across three lenders, last 60 days” —
+          rather than just a red dot. The analyst keeps the decision, and the model just makes
+          the invisible obligation visible. That's the difference between catching the stack early
+          and learning about it in the default reports a year later.
+        </p>
+        <p>
+          The other half is what you do with the information. In practice, a stacking flag
+          doesn't always mean “decline.” Sometimes it means “reduce the exposure, increase
+          the margin, and watch the repayment behaviour for the first three months.” The
+          model surfaces the risk; the underwriter decides the response.
+        </p>
+
+        <h2>Where automation fits</h2>
+        <p>
+          Full automation of stacking detection is achievable at the transaction-categorisation
+          layer. The pipeline is straightforward: parse bank statements, classify merchants,
+          aggregate by lender type, compare against income. The hard part isn't the code —
+          it's maintaining the merchant taxonomy as new fintechs launch new products every
+          quarter. That's where a human-in-the-loop review pattern keeps the system honest.
         </p>
       </div>
 
-      <nav class="article-nav">
-        <a class="an-home" href="/insights/ml-credit-scoring"><span class="an-label">← Previous</span><span class="an-title">Machine learning that survives the bureau gap</span></a>
-        <a class="an-next" href="/insights/responsible-lending"><span class="an-label">Next →</span><span class="an-title">AI that lends safely, not just faster</span></a>
+      <nav class=”article-nav”>
+        <a class=”an-home” href=”/insights/ml-credit-scoring”><span class=”an-label”>← Previous</span><span class=”an-title”>Machine learning that survives the bureau gap</span></a>
+        <a class=”an-next” href=”/insights/responsible-lending”><span class=”an-label”>Next →</span><span class=”an-title”>AI that lends safely, not just faster</span></a>
       </nav>
     </div>
   </main>

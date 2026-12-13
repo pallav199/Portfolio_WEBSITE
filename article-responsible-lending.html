@@ -75,46 +75,89 @@
         </div>
       </article>
 
-      <div class="article-body">
+      <div class=”article-body”>
         <p>
           The most common framing for AI in lending is a speed story: faster decisions, fewer queues,
-          more volume through the funnel. That's real, and it matters. But it's the <em>cheap</em>
-          argument, and the one that quietly leads banks to optimise for throughput at the expense of
-          safety — which is precisely how you end up with a portfolio that grows fast and rots faster.
+          more volume through the funnel. That's real, and it matters. But it's the cheap argument, and
+          the one that quietly leads banks to optimise for throughput at the expense of safety — which
+          is precisely how you end up with a portfolio that grows fast and rots faster.
         </p>
         <p>
-          My rule is that <strong>speed and safety should never trade off</strong>, and that means
-          treating three things as first-class properties of the model, not compliance checkboxes you add
-          at the end: <em>affordability</em> — does the repayment actually fit the cash flow once the
-          undisclosed obligations are in; <em>explainability</em> — can I tell the customer, and the
-          regulator, <em>why</em> this decision in one or two sentences; and <em>audit-readiness</em> —
-          can a year from now, a stranger reconstruct exactly what the model saw and what it decided?
+          My rule is that speed and safety should never trade off. That means treating three things as
+          first-class properties of the model, not compliance checkboxes: affordability — does the
+          repayment actually fit the cash flow once undisclosed obligations are in; explainability — can
+          I tell the customer and the regulator why this decision in one or two sentences; and
+          audit-readiness — can a year from now, a stranger reconstruct exactly what the model saw and
+          what it decided.
         </p>
 
-        <div class="article-quote">
+        <div class=”article-quote”>
           “If you can't explain the decision in one sentence to the borrower, you don't have a lending
           model. You have a coin flip with extra steps.”
         </div>
 
         <h2>Why this is a model-design choice, not a legal one</h2>
         <p>
-          A bank can absolutely build a model that clears every regulatory bar and still be the wrong
-          tool — because a decision it can't explain, or a limit it sets a customer can't afford, is a
-          liability with a polite label on it. The responsible version is one where the “reason code” is
-          designed in, not scraped off later. That's a small difference in engineering and a huge
-          difference in outcome: it's the difference between a bank that can defend every sanction in a
-          regulator's eyes, and one that can defend the average.
+          A bank can build a model that clears every regulatory bar and still be the wrong tool. A
+          decision it can't explain, or a limit it sets a customer can't afford, is a liability with a
+          polite label on it. The responsible version is one where the reason code is designed in, not
+          scraped off later. That's a small difference in engineering and a huge difference in outcome:
+          it's the difference between a bank that can defend every sanction in a regulator's eyes, and
+          one that can defend the average.
         </p>
         <p>
           For the customer, it's even simpler. A fast yes is a good thing; a fast yes that turns out to be
-          unaffordable is a bad thing, and it costs more than the time you saved. That's the line I try to
-          hold — the model should make the safe decision fast, not just make a decision fast.
+          unaffordable is a bad thing, and it costs more than the time you saved. That's the line I try
+          to hold — the model should make the safe decision fast, not just make a decision fast.
+        </p>
+
+        <h2>What affordability actually means</h2>
+        <p>
+          In Indian retail lending, affordability checks tend to be formulaic: debt-to-income ratio below
+          a threshold, EMI-to-income ratio below another threshold, and the applicant's word that there
+          are no other obligations. Every one of these checks assumes the applicant is telling the truth,
+          and every one of them can be worked around.
+        </p>
+        <p>
+          The practical approach is to verify the cash flow rather than trust the declaration. Bank
+          statement analysis gives you the actual outgoing EMIs, the actual living-expense pattern, and
+          the actual surplus available for a new loan. The difference between declared and actual
+          affordability is usually where the risk lives.
+        </p>
+
+        <h2>The RBI's FREE-AI framework</h2>
+        <p>
+          The Reserve Bank of India's FREE-AI framework — Fairness, Ethics, Accountability, Transparency,
+          and Integrity — is the most relevant regulatory guidance for AI in Indian banking today. It
+          doesn't prescribe specific models or methods, but it sets expectations: that banks using AI
+          for lending decisions should be able to explain those decisions, that the models should be
+          tested for bias, and that there should be a human in the loop for decisions that materially
+          affect customers.
+        </p>
+        <p>
+          I see this as the floor, not the ceiling. The banks that take it seriously will build better
+          models, retain customer trust, and avoid the kind of enforcement action that follows a pattern
+          of unexplained automated decisions. The ones that treat it as a compliance exercise will do
+          the minimum and hope the inspection doesn't find the gaps.
+        </p>
+
+        <h2>What I practice</h2>
+        <p>
+          In my own work, I apply a simple checklist before any model-assisted credit decision is
+          finalised: can I explain this decision to the borrower in plain language? Does the model's
+          reasoning trace back to actual transaction data, not just a score? Would I be comfortable
+          defending this decision in front of an internal audit or a regulator? If the answer to any of
+          these is no, the decision goes to a human reviewer before it moves forward.
+        </p>
+        <p>
+          That's the practical meaning of responsible AI in lending. It's not about building the most
+          sophisticated model. It's about building a model you can stand behind.
         </p>
       </div>
 
-      <nav class="article-nav">
-        <a class="an-home" href="/insights/detecting-credit-stacking"><span class="an-label">← Previous</span><span class="an-title">Detecting credit-stacking before it blows up</span></a>
-        <a class="an-next" href="/insights/human-in-the-loop"><span class="an-label">Next →</span><span class="an-title">Where the analyst still wins</span></a>
+      <nav class=”article-nav”>
+        <a class=”an-home” href=”/insights/detecting-credit-stacking”><span class=”an-label”>← Previous</span><span class=”an-title”>Detecting credit-stacking before it blows up</span></a>
+        <a class=”an-next” href=”/insights/human-in-the-loop”><span class=”an-label”>Next →</span><span class=”an-title”>Where the analyst still wins</span></a>
       </nav>
     </div>
   </main>
