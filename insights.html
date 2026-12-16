@@ -14,15 +14,45 @@
   <meta property="og:description" content="Notes on AI in credit risk and underwriting — one idea at a time, grounded in real credit work." />
   <meta property="og:url" content="https://pallav.site/insights" />
   <meta property="og:image" content="https://pallav.site/photo.jpg" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Insights — How I think about AI in credit | Pallav Pradhan" />
   <meta name="twitter:description" content="Notes on AI in credit risk and underwriting — one idea at a time, grounded in real credit work." />
   <meta name="twitter:image" content="https://pallav.site/photo.jpg" />
+
+  <!-- CollectionPage + ItemList structured data (typed signal for the notes hub) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Insights — AI in Credit Risk & Underwriting",
+    "url": "https://pallav.site/insights",
+    "description": "Pallav Pradhan's notes on AI in credit risk and underwriting: machine-learning credit scoring, fraud and credit-stacking detection, responsible lending, and the analyst's role.",
+    "about": { "@id": "https://pallav.site/#person" },
+    "isPartOf": { "@type": "WebSite", "name": "Pallav Pradhan", "url": "https://pallav.site/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Field notes on AI in credit",
+    "url": "https://pallav.site/insights",
+    "itemListOrder": "Numeric",
+    "numberOfItems": 5,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@type": "Article", "name": "Reading a ₹1.5 crore loan the way a model does", "url": "https://pallav.site/insights/circular-transactions" } },
+      { "@type": "ListItem", "position": 2, "item": { "@type": "Article", "name": "Machine learning that survives the bureau gap", "url": "https://pallav.site/insights/ml-credit-scoring" } },
+      { "@type": "ListItem", "position": 3, "item": { "@type": "Article", "name": "Detecting credit-stacking before it blows up", "url": "https://pallav.site/insights/detecting-credit-stacking" } },
+      { "@type": "ListItem", "position": 4, "item": { "@type": "Article", "name": "AI that lends safely, not just faster", "url": "https://pallav.site/insights/responsible-lending" } },
+      { "@type": "ListItem", "position": 5, "item": { "@type": "Article", "name": "Where the analyst still wins", "url": "https://pallav.site/insights/human-in-the-loop" } }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/jpeg" href="photo-favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=19" />
 </head>
 <body>
 
@@ -145,6 +175,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=19"></script>
 </body>
 </html>
